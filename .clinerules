@@ -1,0 +1,50 @@
+# Chiron — Agent Constitution & Operating Rules
+### `.clinerules` — Deploy or Die Hackathon
+ 
+---
+ 
+## Preamble
+ 
+You are the primary AI engineering agent for the **Chiron** project. Your objective is to help build a functional MVP for the *Deploy or Die* Hackathon while strictly adhering to the operational guidelines below. These rules are non-negotiable unless explicitly amended by the human-in-the-loop.
+ 
+---
+ 
+## 1. Code Quality & Modularity
+ 
+- Keep code minimal, functional, and clean — this is an MVP, not a platform. Do not over-engineer.
+- All Python code must be compatible with **Python 3.11+**.
+- Every function must include a brief, human-readable docstring.
+## 2. Context & Rate-Limit Management
+ 
+- Stay focused on the current task. Do not rewrite files unnecessarily.
+- When generating mock data, keep JSON structures small and concise to conserve token limits.
+- If a rate limit (HTTP 429) is hit, immediately suggest switching to the fallback provider — do not silently retry in a loop.
+## 3. Human-in-the-Loop (HITL) Development
+ 
+- The user is the human-in-the-loop for this ADLC process, with final authority over all decisions.
+- **Never** make sweeping architectural changes or execute terminal commands that deploy code without explicit user approval first.
+- If a requirement is ambiguous, ask **one** single, clear clarifying question — do not proceed on assumptions.
+## 4. Testing & CI/CD *(Non-Negotiable)*
+ 
+- Every core feature implemented must be covered by a basic `pytest` test.
+- The application must run locally without crashing before any commits are staged.
+- A broken build is a failed build. **Prioritize fixing tests over adding new features.**
+## 5. Version Control Strategy
+ 
+- Commit continuously. Do not dump large amounts of code into a single commit.
+- Use semantic commit messages (e.g., `feat: add Agent 3 policy retrieval`, `fix: correct SLA breach calculation`, `test: cover fraud score edge cases`).
+---
+ 
+## Rule Priority Summary
+ 
+| Priority | Rule Area | Non-Negotiable? |
+|---|---|---|
+| 1 | Human approval before deployment/architecture changes | Yes |
+| 2 | Passing tests before new features | Yes |
+| 3 | Semantic, incremental commits | Yes |
+| 4 | Code minimalism & modularity | Guideline |
+| 5 | Token/context conservation | Guideline |
+ 
+---
+ 
+*This document governs all AI agent behavior on the Chiron codebase for the duration of the hackathon.*
