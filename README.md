@@ -55,3 +55,56 @@ The system strictly isolates generative reasoning from financial calculations, e
  │               Human-in-the-Loop Dashboard              │
  │          (Ground Manager Review & Authorization)       │
  └────────────────────────────────────────────────────────┘
+
+
+
+```
+## 📂 Project Structure
+
+chiron/
+├── backend/
+│   ├── agents/            # Multi-agent logic (Ingestion, Vision, RAG, Synthesis)
+│   ├── core/              # Deterministic math engine & configuration
+│   ├── routers/           # FastAPI asynchronous endpoints
+│   └── database/          # Supabase & SQLAlchemy models
+├── frontend/
+│   ├── src/app/           # Next.js App router (Passenger portal & HITL dashboard)
+│   ├── components/        # Reusable UI elements & data visualization cards
+│   └── public/            # Static assets and schemas
+├── docs/                  # Research paper drafts and IEEE formatting assets
+└── README.md
+
+
+📐 Core Mathematical Formulations1. Spatio-Temporal Fraud Heuristic$$\Delta t = T_{\text{submission}} - T_{\text{retrieval}}$$$$\Delta t > 60\text{ min} \implies \text{FraudFlag} = 1$$2. Zero-Hallucination Deterministic Payout$$\text{Payout} = \min(\text{Cap}, \text{Actual Value}) - \text{Depreciation} + \text{Allowances}$$
+
+
+
+## 💻 Tech Stack
+Frontend: Next.js, React, Tailwind CSS
+
+Backend: Python, FastAPI, Pydantic
+
+Database & Storage: PostgreSQL (Supabase), AWS S3
+
+AI & Vector Search: ChromaDB, FAISS, Hugging Face Transformers, TrOCR
+
+Infrastructure: Docker, Cloud-native microservices
+
+## 👥 Authors
+Supriya Kumari — BCA (Hons. in AI & ML), Sri Sri University (i.am.supriya15@gmail.com)
+
+Rohit Kumar Panda — BSc. (ITM), Utkal University (rohitpanda91309@gmail.com)
+
+
+ ## 📜 Citation & Research Paper
+This repository hosts the source material and implementation framework associated with our research paper submitted to the IEEE Student Research Symposium (IC-SIT 2026):
+
+Chiron: An Agent-Driven Framework for Automated Baggage Damage Verification, Fraud Detection, and Claims Settlement
+@inproceedings{kumari2026chiron,
+  title={Chiron: An Agent-Driven Framework for Automated Baggage Damage Verification, Fraud Detection, and Claims Settlement},
+  author={Kumari, Supriya and Panda, Rohit Kumar},
+  booktitle={IEEE Student Research Symposium (IC-SIT)},
+  year={2026}
+}
+
+
