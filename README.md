@@ -29,34 +29,57 @@ The system strictly isolates generative reasoning from financial calculations, e
 
 ## 🛠️ System Architecture
 
-```text
- ┌────────────────────────────────────────────────────────┐
- │                   Passenger Portal                     │
- │          (Image Upload, PNR, Tag Scans)                │
- └───────────────────────────┬────────────────────────────┘
-                             │
-                             ▼
- ┌────────────────────────────────────────────────────────┐
- │             FastAPI Asynchronous Orchestration         │
- ├───────────────────────────┬────────────────────────────┤
- │  Agent 1: OCR & Ingestion │  Agent 2: Vision & Fraud   │
- ├───────────────────────────┼────────────────────────────┤
- │  Agent 3: RAG Policy      │  Agent 4: Response Synth   │
- └───────────────────────────┬────────────────────────────┘
-                             │
-                             ▼
- ┌────────────────────────────────────────────────────────┐
- │           Deterministic Payout Math Module             │
- │   Payout = min(Cap, Value) - Depreciation + Allowances │
- └───────────────────────────┬────────────────────────────┘
-                             │
-                             ▼
- ┌────────────────────────────────────────────────────────┐
- │               Human-in-the-Loop Dashboard              │
- │          (Ground Manager Review & Authorization)       │
- └────────────────────────────────────────────────────────┘
+```mermaid
+graph TD
+    %% Safe Enterprise Styling Definitions (GitHub Compatible)
+    classDef ui fill:#f8fafc,stroke:#64748b,stroke-width:2px,color:#0f172a;
+    classDef api fill:#f0fdf4,stroke:#22c55e,stroke-width:2px,color:#14532d;
+    classDef agent fill:#eff6ff,stroke:#3b82f6,stroke-width:2px,color:#1e3a8a;
+    classDef engine fill:#faf5ff,stroke:#a855f7,stroke-width:2px,color:#581c87;
+    classDef db fill:#f1f5f9,stroke:#94a3b8,stroke-width:2px,color:#334155;
 
+    subgraph Presentation_Layer ["Presentation Layer (Client Interfaces)"]
+        UI_Pass([Passenger Portal]):::ui
+        UI_Admin([HITL Manager Dashboard]):::ui
+    end
 
+    subgraph Orchestration_Layer ["Orchestration Layer"]
+        API[FastAPI Asynchronous Gateway]:::api
+    end
+
+    subgraph Core_Processing ["Core Processing: Agent-Driven Lifecycle (ADLC)"]
+        A1[Agent 1: Data Ingestion & OCR]:::agent
+        A2[Agent 2: Vision & Spatio-Temporal Audit]:::agent
+        A3[Agent 3: RAG Policy Retrieval]:::agent
+        A4[Agent 4: Response Synthesis]:::agent
+    end
+
+    subgraph Logic_Engine ["Deterministic Logic Engine"]
+        Math{{Payout Math Module}}:::engine
+    end
+
+    subgraph Persistence_Layer ["Data & Persistence Layer"]
+        DB[(PostgreSQL)]:::db
+        S3[(AWS S3)]:::db
+        VDB[(ChromaDB / FAISS)]:::db
+    end
+
+    %% Pipeline Execution Flow
+    UI_Pass -->|Submit Claim & Media| API
+    API -->|Trigger ADLC Pipeline| A1
+    
+    A1 -->|Parsed Payload| A2
+    A2 -->|Fraud Flags & Delta t| A3
+    A3 -->|Semantic Policy Clauses| A4
+    A4 -->|Synthesized Context| Math
+    
+    Math -->|Computed Payout Proposal| UI_Admin
+
+    %% Storage & Background Interactions
+    A1 -.->|Store Metadata| DB
+    A1 -.->|Save Raw Images| S3
+    A3 -.->|Vector Similarity Search| VDB
+    UI_Admin -.->|Commit Final Decision| DB
 
 ```
 ## 📂 Project Structure
@@ -73,9 +96,6 @@ chiron/
 │   └── public/            # Static assets and schemas
 ├── docs/                  # Research paper drafts and IEEE formatting assets
 └── README.md
-
-
-📐 Core Mathematical Formulations1. Spatio-Temporal Fraud Heuristic$$\Delta t = T_{\text{submission}} - T_{\text{retrieval}}$$$$\Delta t > 60\text{ min} \implies \text{FraudFlag} = 1$$2. Zero-Hallucination Deterministic Payout$$\text{Payout} = \min(\text{Cap}, \text{Actual Value}) - \text{Depreciation} + \text{Allowances}$$
 
 
 
@@ -100,6 +120,7 @@ Rohit Kumar Panda — BSc. (ITM), Utkal University (rohitpanda91309@gmail.com)
 This repository hosts the source material and implementation framework associated with our research paper submitted to the IEEE Student Research Symposium (IC-SIT 2026):
 
 Chiron: An Agent-Driven Framework for Automated Baggage Damage Verification, Fraud Detection, and Claims Settlement
+
 @inproceedings{kumari2026chiron,
   title={Chiron: An Agent-Driven Framework for Automated Baggage Damage Verification, Fraud Detection, and Claims Settlement},
   author={Kumari, Supriya and Panda, Rohit Kumar},
@@ -107,4 +128,5 @@ Chiron: An Agent-Driven Framework for Automated Baggage Damage Verification, Fra
   year={2026}
 }
 
-
+## 📝 License
+This project is licensed under the terms of the MIT License.
